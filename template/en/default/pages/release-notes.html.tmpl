@@ -43,6 +43,49 @@
 
 <h2 id="point">Updates in this 5.0.x Release</h2>
 
+<h3>5.0.4.2</h3>
+
+<p>This release contains multiple security fixes. See the
+  <a href="https://www.bugzilla.org/security/5.0.4.1/">Security Advisory</a>
+  for details.</p>
+
+<p>This release also contains the following [% terms.bug %] fixes:</p>
+
+<ul>
+  <li>The interim page displayed while a bug list was loading was removed
+    because newer Firefox versions no longer save cookies set in multipart
+    responses, preventing Bugzilla from remembering the last-used sort order.
+    (<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1922411">[% terms.Bug %] 1922411</a>)</li>
+  <li>Bugzilla now handles an empty <code>PATH</code> correctly with newer
+    versions of Perl.
+    (<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1923778">[% terms.Bug %] 1923778</a>)</li>
+  <li>Fixed handling of a single product object passed to the internal
+    <code>Bugzilla::Bug::possible_duplicates</code> method, and corrected a
+    template hook name check.
+    (<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2057695">[% terms.Bug %] 2057695</a>)</li>
+  <li>The component field on <kbd>request.cgi</kbd> is now populated correctly
+    when the URL does not include <code>action=queue</code>.
+    (<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2007801">[% terms.Bug %] 2007801</a>)</li>
+  <li>Displaying the "Blocks" or "Depends on" columns no longer causes a crash
+    on Oracle.
+    (<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1308109">[% terms.Bug %] 1308109</a>)</li>
+  <li>Searching for "match all of the same field" on Flags no longer causes
+    a crash.
+    (<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=889650">[% terms.Bug %] 889650</a>)</li>
+  <li>Template Toolkit versions 2.28 through 3.008 are now correctly
+    blocklisted and rejected by the dependency check because of compatibility
+    issues.
+    (<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1926298">[% terms.Bug %] 1926298</a>)</li>
+  <li>A <code>Message-ID</code> header is now added to outgoing email when it
+    is missing.
+    (<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1837680">[% terms.Bug %] 1837680</a>)</li>
+  <li>In Advanced Search, the Version list is now sorted and no longer
+    contains duplicate values when multiple products are selected.
+    (<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=681635">[% terms.Bug %] 681635</a>)</li>
+  <li>Sending email containing only plain text no longer causes a crash.
+    (<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2059943">[% terms.Bug %] 2059943</a>)</li>
+</ul>
+
 <h3>5.0.4.1</h3>
 
 <p>This release fixes three security issues. See the

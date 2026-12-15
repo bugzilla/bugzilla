@@ -61,8 +61,115 @@ please file a new [% terms.bug %] which blocks our
 
 <h2 id="point">Updates in this 5.2.x Release</h2>
 
-<p>Future releases on this branch will contain a list of the updates since the
-last point release in this section.</p>
+<h3>5.2.1</h3>
+
+<p>This release contains multiple security fixes. See the
+  <a href="https://www.bugzilla.org/security/5.0.4.1/">Security Advisory</a>
+  for details.</p>
+
+<p>This release also contains the following [% terms.bug %] fixes:</p>
+
+<ul>
+  <li><strong>User Interface:</strong> The interim page displayed while a bug
+    list was loading was removed
+    because newer Firefox versions no longer save cookies set in multipart
+    responses, preventing [% terms.Bugzilla %] from remembering the last-used
+    sort order.
+    [% INCLUDE buglink id=1922411 %]</li>
+  <li><strong>User Interface:</strong> The component field on
+    <kbd>request.cgi</kbd> is now populated correctly
+    when the URL does not include <code>action=queue</code>.
+    [% INCLUDE buglink id=2007801 %]</li>
+  <li><strong>User Interface:</strong> Displaying the "Blocks" or "Depends on"
+    columns no longer causes a crash on Oracle.
+    [% INCLUDE buglink id=1308109 %]</li>
+  <li><strong>User Interface:</strong> Searching for "match all of the same
+    field" on Flags no longer causes a crash.
+    [% INCLUDE buglink id=889650 %]</li>
+  <li><strong>User Interface:</strong> In Advanced Search, the Version list is
+    now sorted and no longer contains duplicate values when multiple products
+    are selected.
+    [% INCLUDE buglink id=681635 %]</li>
+  <li><strong>User Interface:</strong> The MoreBugUrl extension now recognizes
+    WineHQ Forums topic URLs.
+    [% INCLUDE buglink id=1523814 %]</li>
+  <li><strong>User Interface:</strong> Numeric checks throughout
+    [%+ terms.Bugzilla %] now use ASCII digits rather than unintentionally
+    accepting other Unicode digits.
+    [% INCLUDE buglink id=1851421 %]</li>
+  <li><strong>Email:</strong> A <code>Message-ID</code> header is now added to
+    outgoing email when it is missing.
+    [% INCLUDE buglink id=1837680 %]</li>
+  <li><strong>Email:</strong> Sending email containing only plain text no
+    longer causes a crash.
+    [% INCLUDE buglink id=2059943 %]</li>
+  <li><strong>Email:</strong> New account emails now make it clearer that the
+    confirmation link must be visited before its expiration date.
+    [% INCLUDE buglink id=1962909 %]</li>
+  <li><strong>Administration:</strong> Some email delivery errors are now
+    displayed as warnings to administrators instead of preventing access to the
+    mail configuration. The warning includes a link to the configuration so
+    the problem can be corrected.
+    [% INCLUDE buglink id=1961148 %]</li>
+  <li><strong>Administration:</strong> Zarro Boogs Corportion, which stewards
+    the Bugzilla Project, is now paying developers to work on Bugzilla. This
+    release is happening entirely because of existing donations over the last
+    few years. To keep doing this in a timely manner going forward, we
+    need money to continue to pay them, so we've added a hopefully-non-intrusive
+    donation banner to the home page to solicit donations. By default it is
+    shown only to logged-in administrators; administrators can change its
+    visibility, and users can dismiss it or choose when to see it again.
+    Although the administrators can turn it completely off from the UI, it is
+    implemented as an extension, so you can disable or remove it entirely if
+    desired.
+    [% INCLUDE buglink id=1983391 %]</li>
+  <li><strong>Installation/Upgrading:</strong> [% terms.Bugzilla %] now handles
+    an empty <code>PATH</code> correctly with newer versions of Perl.
+    [% INCLUDE buglink id=1923778 %]</li>
+  <li><strong>Installation/Upgrading:</strong> Template Toolkit 3.009 or newer
+    is now required. Version 3.008 prevented descriptive text from appearing
+    when hovering over field labels.
+    [% INCLUDE buglink id=1639128 %]</li>
+  <li><strong>Installation/Upgrading:</strong> <kbd>checksetup.pl</kbd> no
+    longer fails to find the data directory on new installations using MySQL or
+    MariaDB.
+    [% INCLUDE buglink id=1917423 %]</li>
+  <li><strong>Installation/Upgrading:</strong> MariaDB table row formats are
+    now converted when needed for <code>utf8mb4</code> databases.
+    [% INCLUDE buglink id=2042214 %]</li>
+  <li><strong>Installation/Upgrading:</strong> UTF-8 database conversion can
+    now be explicitly approved when running <kbd>checksetup.pl</kbd>
+    non-interactively, including under Docker. Read the warning and back up
+    your database before approving the conversion.
+    [% INCLUDE buglink id=2051802 %]</li>
+  <li><strong>Installation/Upgrading:</strong> The Oracle database driver no
+    longer crashes when it is loaded.
+    [% INCLUDE buglink id=2069203 %]</li>
+  <li><strong>Installation/Upgrading:</strong> The Docker image now uses
+    Ubuntu 24.04 and includes the missing timezone data package.
+    [% INCLUDE buglink id=1915189 %] [% INCLUDE buglink id=2006378 %]</li>
+  <li><strong>Installation/Upgrading:</strong> The <code>jb2bz.py</code>
+    JitterBug import script was updated for Python 3 and PostgreSQL, with
+    improved handling of audit logs and imported data. It now requires
+    PostgreSQL rather than MySQL.
+    [% INCLUDE buglink id=1429253 %]</li>
+  <li><strong>Documentation:</strong> The documentation now includes API key
+    examples, improved installation and Apache configuration instructions,
+    and fixes for table formatting. ReadTheDocs.io also builds offline
+    documentation in PDF, EPUB, and HTML ZIP formats.
+    [% INCLUDE buglink id=1920627 %] [% INCLUDE buglink id=2040088 %]
+    [% INCLUDE buglink id=1898144 %] [% INCLUDE buglink id=2057316 %]
+    [% INCLUDE buglink id=1920621 %]</li>
+  <li><strong>Developers:</strong> Fixed handling of a single product object
+    passed to the internal <code>Bugzilla::Bug::possible_duplicates</code>
+    method, and corrected a template hook name check.
+    [% INCLUDE buglink id=2057695 %]</li>
+  <li><strong>Developers:</strong> Extensions can now use the
+    <code>user_preferences_settings</code> hook to exclude settings from the
+    General Settings tab when they provide their own interface for those
+    settings.
+    [% INCLUDE buglink id=2066699 %]</li>
+</ul>
 
 <p>Because of the weird way versions 5.0.5 and 5.0.6 were released, changes
 from those releases are included <a href="#point504">below</a> in case you're upgrading from the
